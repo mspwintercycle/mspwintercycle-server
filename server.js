@@ -1,0 +1,27 @@
+// Example using Express.js
+import express from "express";
+import mapcreateRoute from "./routes/mapcreate.js";
+import cors from "cors";
+
+const app = express();
+
+const corsOptions = {
+  origin: ['http://localhost:8080'], // Allowed frontend URLs
+  methods: ['GET', 'POST', 'PUT', 'DELETE'],
+};
+
+app.use(cors(corsOptions));
+
+// Example defining a route in Express
+app.get('/', (req, res) => {
+    res.send('<h1>Hello, Express.js Server!</h1>');
+});
+
+app.use(express.json());
+app.use("/mapcreate", mapcreateRoute);
+
+// Example specifying the port and starting the server
+const port = process.env.PORT || 3000; // You can use environment variables for port configuration
+app.listen(port, () => {
+    console.log(`Server is running on port ${port}`);
+});
