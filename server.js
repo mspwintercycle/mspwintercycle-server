@@ -7,7 +7,7 @@ import cors from "cors";
 const app = express();
 
 const corsOptions = {
-  origin: ['http://localhost:8080'], // Allowed frontend URLs
+  origin: ['http://mspwintercycle-frontend-production.up.railway.app:8080'], // Allowed frontend URLs
   methods: ['GET', 'POST', 'PUT', 'DELETE'],
 };
 
