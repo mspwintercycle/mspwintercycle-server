@@ -1,4 +1,6 @@
 // Example using Express.js
+import dotenv from "dotenv";
+dotenv.config();
 import express from "express";
 import mapcreateRoute from "./routes/mapcreate.js";
 import submitRoute from "./routes/submitroute.js";
