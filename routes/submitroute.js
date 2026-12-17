@@ -9,7 +9,7 @@ router.post('/', async (req, res) => {
     const filename = date.toISOString().replace(/[:.]/g, '-');
     const resend = new Resend(process.env.RESEND_API_KEY);    
 
-    resend.emails.send({
+    const { data, error } = await resend.emails.send({
         from: 'reports@mspwintercycle.bike',
         to: 'mspwintercycle@gmail.com',
         subject: date.toLocaleString(),
@@ -21,6 +21,11 @@ router.post('/', async (req, res) => {
             },
         ],
     });
+    if (error) {
+        console.error("Resend email failed:", error);
+    } else {
+        console.log("Resend email sent:", data?.id);
+    }
 
     const buffer = Buffer.from(JSON.stringify(cond));
 
