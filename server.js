@@ -5,6 +5,9 @@ import express from "express";
 import mapcreateRoute from "./routes/mapcreate.js";
 import submitRoute from "./routes/submitroute.js";
 import cors from "cors";
+import fs from "node:fs";
+
+fs.mkdirSync("./reports", { recursive: true });
 
 const app = express();
 
