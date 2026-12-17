@@ -12,7 +12,7 @@ router.post('/', async (req, res) => {
     const { data, error } = await resend.emails.send({
         from: 'reports@mspwintercycle.bike',
         to: 'mspwintercycle@gmail.com',
-        subject: date.toLocaleString(),
+        subject: date.toUTCString(),
         html: `<p>${JSON.stringify(cond)}</p>`,
         attachments: [
             {
