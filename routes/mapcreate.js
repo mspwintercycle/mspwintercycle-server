@@ -11,7 +11,14 @@ timers.setInterval(async function deleteMaps() {
     for (const [mapid, timestamp] of createdMaps) {
         if (timestamp <= Date.now() - 10000) {
             const client = new Client("https://facilmap.org/");
-            await client.setPadId(mapid);
+            try {
+                await client.setPadId(mapid);   
+            } catch (error) {
+                createdMaps.delete(mapid);
+                console.error("setPadId failure:", error.message);
+                // exit early
+                return;
+            }            
             await client.deletePad();
             console.log(mapid, "deleted");
             createdMaps.delete(mapid);
